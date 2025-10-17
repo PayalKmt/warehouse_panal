@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -25,17 +26,17 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
             Text(
               'Review & Submit',
               style: TextStyle(
-                fontSize: 28,
+                fontSize: 35.sp,
                 fontWeight: FontWeight.w800,
                 color: Colors.black,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 10.h),
             Text(
               'Please check all the details carefully before final submission.',
-              style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+              style: TextStyle(fontSize: 22.sp, color: Colors.grey[600]),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: 40.h),
 
             // 1. Warehouse Details & Subscription Plan in ONE ROW
             Row(
@@ -49,7 +50,7 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
                     children: _buildWarehouseDetailsList(),
                   ),
                 ),
-                const SizedBox(width: 20), // Spacer between the two cards
+                SizedBox(width: 30.w), // Spacer between the two cards
 
                 // Subscription Plan (Right Column)
                 Expanded(
@@ -61,7 +62,7 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
                 ),
               ],
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: 35.h),
 
             // 2. User Assignments (Below the row)
             _buildSectionCard(
@@ -69,7 +70,7 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
               icon: Icons.people,
               children: _buildUserAssignmentsList(),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: 35.h),
 
             // Submission Button
             Center(
@@ -80,20 +81,20 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
                   Get.snackbar('Success', 'Data ready for submission!',
                       snackPosition: SnackPosition.BOTTOM);
                 },
-                icon: Icon(Icons.lock),
-                label: const Text('Proceed'),
+                icon: Icon(Icons.lock,size: 30.sp,),
+                label: Text('Proceed'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: primaryColor,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
-                  textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 15.h),
+                  textStyle: TextStyle(fontSize: 25.sp, fontWeight: FontWeight.bold),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(10.r),
                   ),
                 ),
               ),
             ),
-            const SizedBox(height: 40),
+            SizedBox(height: 50.h),
             /// QR PAYMENT
             Center(
               child: Column(
@@ -102,15 +103,15 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
                     "Scan QR to Pay",
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      fontSize: 16,
+                      fontSize: 30.sp,
                     ),
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 30.h),
                   Container(
                     padding: EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.grey.shade300),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(12.r),
                     ),
                     child: controller.upiLink.value.isEmpty
                         ? AppLoader()
@@ -122,19 +123,19 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
                       size: 220.0,
                     ),
                   ),
-                  SizedBox(height: 12),
+                  SizedBox(height: 20.h),
                   Text(
                     "UPI ID: merchant@upi",
                     style: TextStyle(
                       color: Colors.grey,
-                      fontSize: 12,
+                      fontSize: 22.sp,
                     ),
                   ),
                 ],
               ),
             ),
             /// QR PAYMENT Center( child: Column( children: [ Text( "Scan QR to Pay", style: TextStyle( fontWeight: FontWeight.bold, fontSize: 16.sp, ), ), SizedBox(height: 20.h), Container( padding: EdgeInsets.all(10), decoration: BoxDecoration( border: Border.all(color: Colors.grey.shade300), borderRadius: BorderRadius.circular(12), ), child: controller.upiLink.value.isEmpty ? AppLoader() : QrImageView( data: controller .upiLink .value, // 👈 UPI deeplink version: QrVersions.auto, size: 220.0.sp, ), ), SizedBox(height: 12.h), Text( "UPI ID: merchant@upi", style: TextStyle( color: Colors.grey, fontSize: 12.sp, ), ), ], ), ),
-            SizedBox(height: 50,)
+            SizedBox(height: 50.h,)
           ],
         ),
       ),
@@ -156,14 +157,14 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
       _buildDetailRow('GST Number', controller.warehouseDetailsController.warehouseDetails.value.gstNumber),
       _buildDetailRow('PAN Number', controller.warehouseDetailsController.warehouseDetails.value.panNumber),
       // Address Grouping
-      const Divider(height: 20, thickness: 0.5),
+      Divider(height: 20.h, thickness: 0.5),
       _buildDetailRow('Address', controller.warehouseDetailsController.warehouseDetails.value.address, wrapValue: true),
       _buildDetailRow('City', controller.warehouseDetailsController.warehouseDetails.value.city),
       _buildDetailRow('State', controller.warehouseDetailsController.warehouseDetails.value.state),
       _buildDetailRow('Country', controller.warehouseDetailsController.warehouseDetails.value.country),
       _buildDetailRow('Pin Code', controller.warehouseDetailsController.warehouseDetails.value.pinCode),
       // Documents Grouping
-      const Divider(height: 20, thickness: 0.5),
+      Divider(height: 20.h, thickness: 0.5),
       _buildDocumentRow('Product List File', controller.warehouseDetailsController.warehouseDetails.value.productListFilePath),
       _buildDocumentRow('Company PAN File', controller.warehouseDetailsController.warehouseDetails.value.companyPANFilePath),
       _buildDocumentRow('Company GST File', controller.warehouseDetailsController.warehouseDetails.value.companyGSTFilePath),
@@ -183,7 +184,7 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
       _buildDetailRow('Number Of Users', controller.subscriptionPlanController.subscriptionPlan.value.allowedUserRoles.toString()),
       // _buildDetailRow('Additional User', controller.subscriptionPlanController.subscriptionPlan.value..toString()),
       _buildDetailRow('Promocode', controller.subscriptionPlanController.subscriptionPlan.value.promocode),
-      const Divider(height: 20, thickness: 0.5),
+      Divider(height: 20.h, thickness: 0.5),
       _buildDetailRow(
         'Start Date',
         controller.subscriptionPlanController.subscriptionPlan.value.startDate != null
@@ -203,10 +204,10 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
     return [
       if (controller.userAssignmentController.userAssignments.isEmpty)
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          padding: EdgeInsets.symmetric(vertical: 10.h),
           child: Text(
             'No users assigned.',
-            style: TextStyle(fontStyle: FontStyle.italic, color: Colors.grey[500]),
+            style: TextStyle(fontStyle: FontStyle.italic, color: Colors.grey[500],fontSize: 22.sp),
           ),
         )
       else
@@ -218,7 +219,7 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
             UserAssignmentModel user = entry.value;
             // Wrap in SizedBox to give the user card a max width for multi-column layout
             return SizedBox(
-                width: 300,
+                width: 400.w,
                 child: _buildUserAssignmentCard(idx + 1, user)
             );
           }).toList(),
@@ -235,28 +236,28 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
   }) {
     return Card(
       elevation: 4,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       color: cardColor,
       child: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 20.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Icon(icon, color: Colors.black, size: 24),
-                const SizedBox(width: 10),
+                Icon(icon, color: Colors.black, size: 30.sp),
+                SizedBox(width: 15.w),
                 Text(
                   title,
                   style: TextStyle(
-                    fontSize: 20,
+                    fontSize: 32.sp,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
                   ),
                 ),
               ],
             ),
-            const Divider(height: 25, thickness: 1),
+            Divider(height: 30.h, thickness: 1),
             ...children,
           ],
         ),
@@ -271,17 +272,18 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 0.0),
+      padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 0.0),
       child: Row(
         crossAxisAlignment: wrapValue ? CrossAxisAlignment.start : CrossAxisAlignment.center,
         children: [
           SizedBox(
-            width: 160,
+            width: 200.w,
             child: Text(
               '$label:',
               style: TextStyle(
                 fontWeight: FontWeight.w600,
                 color: Colors.grey[700],
+                fontSize: 20.sp
               ),
             ),
           ),
@@ -289,7 +291,7 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
             child: Text(
               displayValue,
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 20.sp,
                 color: isCurrency ? accentColor : Colors.black87,
                 fontWeight: isCurrency ? FontWeight.bold : FontWeight.normal,
               ),
@@ -307,12 +309,12 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
     String fileName = isUploaded ? filePath.split('/').last : 'Not uploaded';
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 0.0),
+      padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 0.0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SizedBox(
-            width: 160,
+            width: 200.w,
             child: Text(
               '$label:',
               style: TextStyle(
@@ -327,14 +329,14 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
                 Icon(
                   isUploaded ? Icons.check_circle : Icons.upload_file,
                   color: isUploaded ? Colors.green : Colors.orange,
-                  size: 18,
+                  size: 22.sp,
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: 10.w),
                 Expanded(
                   child: Text(
                     fileName,
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: 20.sp,
                       fontStyle: isUploaded ? FontStyle.normal : FontStyle.italic,
                       color: isUploaded ? Colors.black87 : Colors.grey,
                     ),
@@ -354,11 +356,11 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
       // Removed bottom margin since Wrap handles spacing
       decoration: BoxDecoration(
         color: primaryColor.withValues(alpha: 13),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(10.r),
         border: Border.all(color: primaryColor.withValues(alpha: 51), width: 1),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(15.0),
+        padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -366,11 +368,11 @@ class ReviewSubmitView extends GetView<OnboardWarehouseController> {
               'User $index',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                fontSize: 16,
-                color: primaryColor,
+                fontSize: 25.sp,
+                color: Colors.white,
               ),
             ),
-            const Divider(height: 10, thickness: 0.5),
+            Divider(height: 10.h, thickness: 0.5),
             _buildDetailRow('Name', user.userName),
             _buildDetailRow('Phone', user.phoneNumber),
             _buildDetailRow('Type', user.userType),
